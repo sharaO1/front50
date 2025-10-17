@@ -427,7 +427,13 @@ export default function Sales() {
           return;
         }
 
-        // If a product is selected but Enter from another field, don't do anything
+        // If a product is selected and Enter is pressed (not from other inputs), add item
+        if (currentItem.productId && !isOtherInput && isCreateDialogOpen) {
+          addItemToInvoice();
+          return;
+        }
+
+        // If a product is selected but Enter from another field (like notes), don't do anything
         if (currentItem.productId && isOtherInput) {
           return;
         }
@@ -931,7 +937,7 @@ export default function Sales() {
         (group, idx) => `
         ${idx > 0 ? '<div class="page-break"></div>' : ""}
         <div class="page-head">
-          <div><strong>${t("navigation.sales")} — ${t("dashboard.recent_activity", "Recent Activity")}</strong></div>
+          <div><strong>${t("navigation.sales")} ��� ${t("dashboard.recent_activity", "Recent Activity")}</strong></div>
           <div class="meta-small">${t("common.date")}: ${periodLabel} • ${t("sales.report.generated_on", "Generated on")}: ${formatDateTime(new Date())} • ${t("common.page", { defaultValue: "Page" })} ${idx + 1}/${totalPages}</div>
         </div>
         <div class="section">
@@ -2384,6 +2390,20 @@ export default function Sales() {
                               quantity: parseInt(e.target.value) || 1,
                             })
                           }
+                          onKeyDown={(e) => {
+                            const allowed = [
+                              "Backspace",
+                              "Delete",
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "Tab",
+                              "Enter",
+                            ];
+                            if (allowed.includes(e.key)) return;
+                            if (!/^\d$/.test(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
                         />
                       </div>
                       <div className="space-y-2">
@@ -2400,6 +2420,21 @@ export default function Sales() {
                               discount: parseFloat(e.target.value) || 0,
                             })
                           }
+                          onKeyDown={(e) => {
+                            const allowed = [
+                              "Backspace",
+                              "Delete",
+                              ".",
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "Tab",
+                              "Enter",
+                            ];
+                            if (allowed.includes(e.key)) return;
+                            if (!/^\d$/.test(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
                         />
                       </div>
                       <div className="space-y-2">
@@ -2870,6 +2905,20 @@ export default function Sales() {
                               quantity: parseInt(e.target.value) || 1,
                             })
                           }
+                          onKeyDown={(e) => {
+                            const allowed = [
+                              "Backspace",
+                              "Delete",
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "Tab",
+                              "Enter",
+                            ];
+                            if (allowed.includes(e.key)) return;
+                            if (!/^\d$/.test(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
                         />
                       </div>
                       <div className="space-y-2">
@@ -2886,6 +2935,21 @@ export default function Sales() {
                               discount: parseFloat(e.target.value) || 0,
                             })
                           }
+                          onKeyDown={(e) => {
+                            const allowed = [
+                              "Backspace",
+                              "Delete",
+                              ".",
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "Tab",
+                              "Enter",
+                            ];
+                            if (allowed.includes(e.key)) return;
+                            if (!/^\d$/.test(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
                         />
                       </div>
                       <div className="space-y-2">
